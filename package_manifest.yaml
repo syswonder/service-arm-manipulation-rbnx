@@ -1,0 +1,47 @@
+manifestVersion: 1
+package:
+  name: robonix.service.arm_manipulation
+  version: 0.2.0
+  description: Hardware-independent arm motion planning and verified execution through
+    standard arm primitives.
+  tags:
+  - service
+  - manipulation
+  - arm
+  maintainers:
+  - Chenyantt <101006730+Chenyantt@users.noreply.github.com>
+  license: MIT
+build: bash scripts/build.sh
+start: bash scripts/start.sh
+capabilities:
+- name: robonix/service/arm_manipulation/inspect
+  path: capabilities/inspect.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/plan_motion
+  path: capabilities/plan_motion.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/move_to_pose
+  path: capabilities/move_to_pose.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/move_to_joints
+  path: capabilities/move_to_joints.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/move_to_named
+  path: capabilities/move_to_named.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/status
+  path: capabilities/status.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/stop
+  path: capabilities/stop.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/cancel
+  path: capabilities/cancel.pick.v1.toml
+  transport: mcp
+- name: robonix/service/arm_manipulation/ensure_ready
+  path: capabilities/ensure_ready.v1.toml
+  transport: mcp
+depends:
+- name: robonix/primitive/arm/arm_capabilities
+- name: robonix/primitive/arm/state_snapshot
+- name: robonix/primitive/arm/stop_motion
